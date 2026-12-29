@@ -30,7 +30,7 @@ module "wrapper" {
   kms_data_key_reuse_period_seconds     = try(each.value.kms_data_key_reuse_period_seconds, var.defaults.kms_data_key_reuse_period_seconds, null)
   kms_master_key_id                     = try(each.value.kms_master_key_id, var.defaults.kms_master_key_id, null)
   max_message_size                      = try(each.value.max_message_size, var.defaults.max_message_size, null)
-  message_retention_seconds             = try(each.value.message_retention_seconds, var.defaults.message_retention_seconds, null)
+  message_retention_seconds             = try(each.value.message_retention_seconds, var.defaults.message_retention_seconds, 1209600)
   name                                  = try(each.value.name, var.defaults.name, null)
   override_dlq_queue_policy_documents   = try(each.value.override_dlq_queue_policy_documents, var.defaults.override_dlq_queue_policy_documents, [])
   override_queue_policy_documents       = try(each.value.override_queue_policy_documents, var.defaults.override_queue_policy_documents, [])
