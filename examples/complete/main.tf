@@ -24,7 +24,8 @@ locals {
 module "default_sqs" {
   source = "../../"
 
-  name = "${local.name}-default"
+  name           = "${local.name}-default"
+  add_region_tag = true
 
   tags = local.tags
 }
