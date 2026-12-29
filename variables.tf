@@ -10,6 +10,12 @@ variable "region" {
   default     = null
 }
 
+variable "add_region_tag" {
+  description = "Adds a `Region` tag to the queues, set to the region of the provider configuration. A `Region` key in `tags` or `dlq_tags` takes precedence"
+  type        = bool
+  default     = false
+}
+
 variable "tags" {
   description = "A mapping of tags to assign to all resources"
   type        = map(string)

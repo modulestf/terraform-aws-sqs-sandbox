@@ -3,6 +3,7 @@ module "wrapper" {
 
   for_each = var.items
 
+  add_region_tag                        = try(each.value.add_region_tag, var.defaults.add_region_tag, false)
   content_based_deduplication           = try(each.value.content_based_deduplication, var.defaults.content_based_deduplication, null)
   create                                = try(each.value.create, var.defaults.create, true)
   create_dlq                            = try(each.value.create_dlq, var.defaults.create_dlq, false)
