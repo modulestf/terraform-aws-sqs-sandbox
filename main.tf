@@ -288,3 +288,43 @@ resource "aws_sqs_queue_redrive_allow_policy" "dlq" {
     var.dlq_redrive_allow_policy)
   )
 }
+
+################################################################################
+# Dead Letter Queue Alarm
+################################################################################
+
+resource "aws_cloudwatch_metric_alarm" "dlq" {
+  count = var.create && var.create_dlq && var.create_dlq_alarm ? 1 : 0
+
+  region = var.region
+
+  alarm_name        = "${aws_sqs_queue.dlq[0].name}-messages-visible"
+  alarm_description = "Messages are waiting in the dead letter queue ${aws_sqs_queue.dlq[0].name}"
+
+  namespace   = "AWS/SQS"
+  metric_name = "ApproximateNumberOfMessagesVisible"
+  dimensions = {
+    QueueName = aws_sqs_queue.dlq[0].name
+  }
+
+  comparison_operator = "GreaterThanThreshold"
+  evaluation_periods  = var.dlq_alarm_evaluation_periods
+  period              = var.dlq_alarm_period
+  statistic           = "Maximum"
+  threshold           = var.dlq_alarm_threshold
+  treat_missing_data  = "notBreaching"
+
+  alarm_actions = var.dlq_alarm_actions
+  ok_actions    = var.dlq_alarm_ok_actions
+
+  dynamic "warm_up_configuration" {
+    for_each = var.dlq_alarm_warm_up_configuration != null ? [var.dlq_alarm_warm_up_configuration] : []
+
+    content {
+      only_start_evaluating_after_warm_up_period_ends = warm_up_configuration.value.only_start_evaluating_after_warm_up_period_ends
+      warm_up_period_duration_in_minutes              = warm_up_configuration.value.warm_up_period_duration_in_minutes
+    }
+  }
+
+  tags = merge(var.tags, var.dlq_tags)
+}
