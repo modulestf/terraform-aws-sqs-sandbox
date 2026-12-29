@@ -25,6 +25,7 @@ module "wrapper" {
   dlq_sqs_managed_sse_enabled           = try(each.value.dlq_sqs_managed_sse_enabled, var.defaults.dlq_sqs_managed_sse_enabled, true)
   dlq_tags                              = try(each.value.dlq_tags, var.defaults.dlq_tags, {})
   dlq_visibility_timeout_seconds        = try(each.value.dlq_visibility_timeout_seconds, var.defaults.dlq_visibility_timeout_seconds, null)
+  extend_dlq_retention                  = try(each.value.extend_dlq_retention, var.defaults.extend_dlq_retention, false)
   fifo_queue                            = try(each.value.fifo_queue, var.defaults.fifo_queue, false)
   fifo_throughput_limit                 = try(each.value.fifo_throughput_limit, var.defaults.fifo_throughput_limit, null)
   kms_data_key_reuse_period_seconds     = try(each.value.kms_data_key_reuse_period_seconds, var.defaults.kms_data_key_reuse_period_seconds, null)

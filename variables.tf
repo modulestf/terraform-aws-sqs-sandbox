@@ -216,6 +216,12 @@ variable "dlq_message_retention_seconds" {
   default     = null
 }
 
+variable "extend_dlq_retention" {
+  description = "Keeps messages in the dead letter queue for 14 days, the longest retention SQS allows. `dlq_message_retention_seconds` takes precedence"
+  type        = bool
+  default     = false
+}
+
 variable "dlq_name" {
   description = "This is the human-readable name of the queue. If omitted, Terraform will assign a random name"
   type        = string

@@ -112,7 +112,8 @@ module "sqs_with_dlq" {
 
   # This creates both the queue and the dead letter queue together
 
-  name = "${local.name}-sqs-with-dlq"
+  name                 = "${local.name}-sqs-with-dlq"
+  extend_dlq_retention = true
 
   # Policy
   # Not required - just showing example
