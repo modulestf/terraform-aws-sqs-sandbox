@@ -217,7 +217,7 @@ variable "dlq_message_retention_seconds" {
 }
 
 variable "dlq_name" {
-  description = "This is the human-readable name of the queue. If omitted, Terraform will assign a random name"
+  description = "The human-readable name of the dead letter queue. If omitted, the value of `name` followed by `-dlq` is used. A `.fifo` suffix in either value is ignored: the name of a FIFO queue always ends in `.fifo`, the name of a standard queue never does. If `use_name_prefix` is `true`, the value followed by `-` is only a prefix and a unique suffix is added"
   type        = string
   default     = null
 }
