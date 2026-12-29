@@ -179,7 +179,7 @@ resource "aws_sqs_queue" "dlq" {
   kms_data_key_reuse_period_seconds = try(coalesce(var.dlq_kms_data_key_reuse_period_seconds, var.kms_data_key_reuse_period_seconds), null)
   kms_master_key_id                 = local.dlq_kms_master_key_id
   max_message_size                  = var.max_message_size
-  message_retention_seconds         = try(coalesce(var.dlq_message_retention_seconds, var.message_retention_seconds), null)
+  message_retention_seconds         = try(coalesce(var.dlq_message_retention_seconds, var.message_retention_seconds, var.extend_dlq_retention ? 1209600 : null), null)
   name                              = var.use_name_prefix ? null : local.dlq_name
   name_prefix                       = var.use_name_prefix ? "${local.dlq_name}-" : null
   receive_wait_time_seconds         = try(coalesce(var.dlq_receive_wait_time_seconds, var.receive_wait_time_seconds), null)
