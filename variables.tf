@@ -217,7 +217,7 @@ variable "dlq_message_retention_seconds" {
 }
 
 variable "dlq_name" {
-  description = "This is the human-readable name of the queue. If omitted, Terraform will assign a random name"
+  description = "This is the human-readable name of the dead letter queue. If omitted, the value of `name` with the suffix `-dlq` is used"
   type        = string
   default     = null
 }
