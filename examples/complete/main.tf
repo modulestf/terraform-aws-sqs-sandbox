@@ -141,6 +141,12 @@ module "sqs_with_dlq" {
   }
   create_dlq_redrive_allow_policy = false
 
+  # Dead letter queue alarm
+  create_dlq_alarm = true
+  dlq_alarm_warm_up_configuration = {
+    warm_up_period_duration_in_minutes = 15
+  }
+
   # Dead letter queue policy
   # Not required - just showing example
   create_dlq_queue_policy = true
