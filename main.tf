@@ -25,6 +25,10 @@ locals {
 locals {
   name        = try(trimsuffix(var.name, ".fifo"), "")
   static_name = var.fifo_queue ? "${local.name}.fifo" : local.name
+
+  # High throughput needs both arguments set together
+  deduplication_scope   = var.fifo_throughput_mode == "high" ? "messageGroup" : var.deduplication_scope
+  fifo_throughput_limit = var.fifo_throughput_mode == "high" ? "perMessageGroupId" : var.fifo_throughput_limit
 }
 
 resource "aws_sqs_queue" "this" {
@@ -33,10 +37,10 @@ resource "aws_sqs_queue" "this" {
   region = var.region
 
   content_based_deduplication       = var.content_based_deduplication
-  deduplication_scope               = var.deduplication_scope
+  deduplication_scope               = local.deduplication_scope
   delay_seconds                     = var.delay_seconds
   fifo_queue                        = var.fifo_queue
-  fifo_throughput_limit             = var.fifo_throughput_limit
+  fifo_throughput_limit             = local.fifo_throughput_limit
   kms_data_key_reuse_period_seconds = var.kms_data_key_reuse_period_seconds
   kms_master_key_id                 = var.kms_master_key_id
   max_message_size                  = var.max_message_size
@@ -171,11 +175,11 @@ resource "aws_sqs_queue" "dlq" {
   region = var.region
 
   content_based_deduplication = try(coalesce(var.dlq_content_based_deduplication, var.content_based_deduplication), null)
-  deduplication_scope         = try(coalesce(var.dlq_deduplication_scope, var.deduplication_scope), null)
+  deduplication_scope         = try(coalesce(var.dlq_deduplication_scope, local.deduplication_scope), null)
   delay_seconds               = try(coalesce(var.dlq_delay_seconds, var.delay_seconds), null)
   # If source queue is FIFO, DLQ must also be FIFO and vice versa
   fifo_queue                        = var.fifo_queue
-  fifo_throughput_limit             = try(coalesce(var.dlq_fifo_throughput_limit, var.fifo_throughput_limit), null)
+  fifo_throughput_limit             = try(coalesce(var.dlq_fifo_throughput_limit, local.fifo_throughput_limit), null)
   kms_data_key_reuse_period_seconds = try(coalesce(var.dlq_kms_data_key_reuse_period_seconds, var.kms_data_key_reuse_period_seconds), null)
   kms_master_key_id                 = local.dlq_kms_master_key_id
   max_message_size                  = var.max_message_size

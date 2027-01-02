@@ -50,6 +50,12 @@ variable "fifo_throughput_limit" {
   default     = null
 }
 
+variable "fifo_throughput_mode" {
+  description = "Throughput mode of the FIFO queue: `standard` or `high`. `high` sets `deduplication_scope` to `messageGroup` and `fifo_throughput_limit` to `perMessageGroupId`"
+  type        = string
+  default     = "standard"
+}
+
 variable "kms_data_key_reuse_period_seconds" {
   description = "The length of time, in seconds, for which Amazon SQS can reuse a data key to encrypt or decrypt messages before calling AWS KMS again. An integer representing seconds, between 60 seconds (1 minute) and 86,400 seconds (24 hours)"
   type        = number

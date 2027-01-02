@@ -34,8 +34,9 @@ module "fifo_sqs" {
 
   # `.fifo` is automatically appended to the name
   # This also means that `use_name_prefix` cannot be used on FIFO queues
-  name       = local.name
-  fifo_queue = true
+  name                 = local.name
+  fifo_queue           = true
+  fifo_throughput_mode = "high"
 
   # Dead letter queue
   create_dlq = true

@@ -27,6 +27,7 @@ module "wrapper" {
   dlq_visibility_timeout_seconds        = try(each.value.dlq_visibility_timeout_seconds, var.defaults.dlq_visibility_timeout_seconds, null)
   fifo_queue                            = try(each.value.fifo_queue, var.defaults.fifo_queue, false)
   fifo_throughput_limit                 = try(each.value.fifo_throughput_limit, var.defaults.fifo_throughput_limit, null)
+  fifo_throughput_mode                  = try(each.value.fifo_throughput_mode, var.defaults.fifo_throughput_mode, "standard")
   kms_data_key_reuse_period_seconds     = try(each.value.kms_data_key_reuse_period_seconds, var.defaults.kms_data_key_reuse_period_seconds, null)
   kms_master_key_id                     = try(each.value.kms_master_key_id, var.defaults.kms_master_key_id, null)
   max_message_size                      = try(each.value.max_message_size, var.defaults.max_message_size, null)
