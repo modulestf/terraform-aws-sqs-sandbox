@@ -240,6 +240,18 @@ variable "dlq_redrive_allow_policy" {
   default     = {}
 }
 
+variable "dlq_redrive_permission" {
+  description = "Which source queues can use the dead letter queue: `allowAll` or `byQueue` (the queue of this module, or `sourceQueueArns` of `dlq_redrive_allow_policy` when set). Keys set in `dlq_redrive_allow_policy` take precedence. Used only when `create_dlq_redrive_allow_policy` is `true`"
+  type        = string
+  default     = "byQueue"
+  nullable    = false
+
+  validation {
+    condition     = contains(["allowAll", "byQueue"], var.dlq_redrive_permission)
+    error_message = "dlq_redrive_permission must be allowAll or byQueue. Got: ${var.dlq_redrive_permission}."
+  }
+}
+
 variable "dlq_sqs_managed_sse_enabled" {
   description = "Boolean to enable server-side encryption (SSE) of message content with SQS-owned encryption keys"
   type        = bool

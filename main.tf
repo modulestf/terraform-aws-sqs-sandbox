@@ -274,6 +274,11 @@ resource "aws_sqs_queue_redrive_allow_policy" "this" {
   redrive_allow_policy = jsonencode(var.redrive_allow_policy)
 }
 
+locals {
+  # `redrivePermission` in `dlq_redrive_allow_policy` is merged last, so it is the value Amazon SQS receives
+  dlq_redrive_permission = try(var.dlq_redrive_allow_policy.redrivePermission, var.dlq_redrive_permission)
+}
+
 resource "aws_sqs_queue_redrive_allow_policy" "dlq" {
   count = var.create && var.create_dlq && var.create_dlq_redrive_allow_policy ? 1 : 0
 
@@ -282,9 +287,17 @@ resource "aws_sqs_queue_redrive_allow_policy" "dlq" {
   queue_url = aws_sqs_queue.dlq[0].url
   redrive_allow_policy = jsonencode(merge(
     {
-      redrivePermission = "byQueue",
-      sourceQueueArns   = [aws_sqs_queue.this[0].arn]
+      redrivePermission = var.dlq_redrive_permission
     },
+    # Amazon SQS accepts source queues only together with `byQueue`
+    { for k, v in { sourceQueueArns = [aws_sqs_queue.this[0].arn] } : k => v if local.dlq_redrive_permission == "byQueue" },
     var.dlq_redrive_allow_policy)
   )
+
+  lifecycle {
+    precondition {
+      condition     = local.dlq_redrive_permission == "byQueue" || !can(var.dlq_redrive_allow_policy.sourceQueueArns)
+      error_message = "sourceQueueArns in dlq_redrive_allow_policy needs the redrive permission to be byQueue. Got: ${local.dlq_redrive_permission}. Set it to byQueue, or remove sourceQueueArns."
+    }
+  }
 }

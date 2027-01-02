@@ -66,7 +66,8 @@ module "cmk_encrypted_sqs" {
   kms_data_key_reuse_period_seconds = 3600
 
   # Dead letter queue
-  create_dlq = true
+  create_dlq             = true
+  dlq_redrive_permission = "allowAll"
   redrive_policy = {
     # default is 5 for this module
     maxReceiveCount = 10
